@@ -48,7 +48,7 @@ function CaseStudyBlock({ study, index }: { study: typeof caseStudies[0]; index:
             <div className="container" style={{ maxWidth: '1600px', paddingLeft: '80px', paddingRight: '80px' }}> {/* Wider container override for 70% fill feel */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                     {/* LEFT PANEL - Sticky text block (4 columns) */}
-                    <div className="lg:col-span-4 lg:sticky lg:top-48">
+                    <div className="lg:col-span-4 lg:sticky lg:top-48 z-10">
                         {/* Label */}
                         <motion.span
                             initial={{ opacity: 0, y: 20 }}
@@ -58,21 +58,22 @@ function CaseStudyBlock({ study, index }: { study: typeof caseStudies[0]; index:
                             style={{
                                 fontSize: '12px',
                                 letterSpacing: '0.05em',
+                                fontFamily: 'var(--font-sans)',
                             }}
                         >
                             CASE STUDY {study.number}
                         </motion.span>
 
-                        {/* Title - Playfair Italic 58px */}
+                        {/* Title - Responsive Playfair */}
                         <motion.h2
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.1 }}
-                            className="text-carbon font-display italic mb-8"
+                            className="text-carbon font-display italic mb-6 break-words"
                             style={{
-                                fontSize: '58px',
-                                lineHeight: '0.96',
+                                fontSize: 'clamp(42px, 5vw, 58px)', // More aggressive clamp for mobile
+                                lineHeight: '1.0',
                                 fontWeight: 500,
                             }}
                         >
@@ -85,7 +86,7 @@ function CaseStudyBlock({ study, index }: { study: typeof caseStudies[0]; index:
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.2 }}
-                            className="space-y-3 mb-10 w-full max-w-[320px]"
+                            className="space-y-3 mb-8 w-full max-w-[320px]"
                         >
                             <div className="flex justify-between border-b border-[#E5E5E5] pb-2">
                                 <span className="text-[#666] uppercase text-[12px] tracking-wider">Client</span>
@@ -107,24 +108,16 @@ function CaseStudyBlock({ study, index }: { study: typeof caseStudies[0]; index:
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.3 }}
-                            className="text-[#444] mb-10 text-[17px] leading-[1.65]"
-                            style={{ maxWidth: '360px' }}
+                            className="text-[#444] mb-8 text-[16px] lg:text-[17px] leading-[1.65]"
+                            style={{ maxWidth: '100%', fontFamily: 'var(--font-sans)' }} // 100% max width for mobile
                         >
                             {study.description}
                         </motion.p>
 
-                        {/* CTA - Ghost button */}
                         <motion.button
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.4 }}
-                            className="border border-[#111] text-carbon font-semibold hover:bg-[#111] hover:text-white transition-all"
-                            style={{
-                                padding: '12px 24px',
-                                borderRadius: '6px',
-                                fontSize: '14px',
-                            }}
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            className="bg-transparent border border-carbon text-carbon px-8 py-3 rounded-md text-[14px] font-medium hover:bg-carbon hover:text-white transition-colors"
                         >
                             View Full Project →
                         </motion.button>

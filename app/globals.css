@@ -30,19 +30,18 @@
   --font-display: var(--font-playfair), Georgia, serif;
 
   /* Type Scale - Figma Spec */
-  --text-hero: 96px;
-  /* Exact match requested */
-  --text-hero-mobile: 52px;
-  --text-h2: 60px;
-  /* Exact match requested */
-  --text-h2-mobile: 36px;
-  --text-h3: 42px;
-  --text-h3-mobile: 28px;
-  --text-body-lg: 18px;
-  /* Manrope 18px */
+  /* Responsive Typography Scale (Liquid) */
+  --text-display: clamp(48px, 6vw, 120px);
+  --text-hero: clamp(42px, 5.5vw, 96px);
+  /* 42px on mobile, 96px on desktop */
+  --text-h1: clamp(36px, 4vw, 72px);
+  --text-h2: clamp(32px, 3.5vw, 60px);
+  /* 32px on mobile, 60px on desktop */
+  --text-h3: clamp(24px, 2.5vw, 42px);
+
+  --text-body-lg: clamp(16px, 1.2vw, 18px);
   --text-body: 16px;
   --text-label: 13px;
-  /* Manrope 13px */
   --text-micro: 12px;
 
   /* Letter Spacing - Figma Spec */
