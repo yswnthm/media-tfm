@@ -115,11 +115,11 @@ function CaseStudyBlock({ study, index }: { study: typeof caseStudies[0]; index:
                         </motion.p>
 
                         <motion.button
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            className="bg-transparent border border-carbon text-carbon px-8 py-3 rounded-md text-[14px] font-medium hover:bg-carbon hover:text-white transition-colors"
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                            className="bg-transparent border border-black text-black px-8 py-4 rounded-full text-[13px] uppercase tracking-wider font-medium hover:bg-black hover:text-white transition-all shadow-sm hover:shadow-md"
                         >
-                            View Full Project →
+                            View Full Project
                         </motion.button>
                     </div>
 

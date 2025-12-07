@@ -30,13 +30,13 @@
   --font-display: var(--font-playfair), Georgia, serif;
 
   /* Type Scale - Figma Spec */
-  /* Responsive Typography Scale (Liquid) */
-  --text-display: clamp(48px, 6vw, 120px);
-  --text-hero: clamp(42px, 5.5vw, 96px);
-  /* 42px on mobile, 96px on desktop */
-  --text-h1: clamp(36px, 4vw, 72px);
-  --text-h2: clamp(32px, 3.5vw, 60px);
-  /* 32px on mobile, 60px on desktop */
+  /* Responsive Typography Scale (Liquid) - Reduced Hero by ~15% */
+  --text-display: clamp(48px, 6vw, 100px);
+  /* Was 120px */
+  --text-hero: clamp(36px, 4.5vw, 82px);
+  /* Was 96px */
+  --text-h1: clamp(32px, 3.5vw, 64px);
+  --text-h2: clamp(28px, 3vw, 52px);
   --text-h3: clamp(24px, 2.5vw, 42px);
 
   --text-body-lg: clamp(16px, 1.2vw, 18px);
@@ -51,36 +51,43 @@
   --tracking-wider: 0.05em;
 
   /* Line Heights - Figma Spec */
-  --leading-hero: 0.92;
-  --leading-tight: 1.0;
-  --leading-normal: 1.4;
-  --leading-relaxed: 1.65;
+  --leading-hero: 1.05;
+  /* Increased breathing room */
+  --leading-tight: 1.1;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+  /* Increased for better read */
 
-  /* Font Weights */
+  /* Font Weights - Strict Discipline */
   --weight-regular: 400;
   --weight-medium: 500;
-  --weight-semibold: 600;
-  --weight-bold: 700;
+  /* Removed bold to enforce luxury lightness */
+  --weight-semibold: 500;
+  /* Map semibold to medium for consistency */
+  --weight-bold: 500;
+  /* Map bold to medium */
 
   /* ========== SPACING ========== */
   /* Grid System - Figma Spec */
   --container-max: 1440px;
   --column-count: 12;
-  --column-gap: 24px;
+  --column-gap: 32px;
+  /* Increased from 24px */
   --outer-margin: 160px;
   --outer-margin-mobile: 24px;
 
   /* Vertical Rhythm - Refined */
-  --section-spacing: 160px;
-  /* Was 240px */
-  --section-spacing-bottom: 120px;
-  /* Was 200px */
-  --section-spacing-mobile: 80px;
-  --section-inner: 48px;
-  /* Text to image gap */
-  --grid-gap-lg: 40px;
-  /* Gap between cards */
-  --grid-gap: 32px;
+  --section-spacing: 200px;
+  /* Increased from 160px for "double" feel */
+  --section-spacing-bottom: 160px;
+  --section-spacing-mobile: 100px;
+  --section-inner: 64px;
+  /* Increased from 48px */
+
+  --grid-gap-lg: 64px;
+  /* Increased for full width images feel */
+  --grid-gap: 48px;
+  /* Increased from 32px */
 
   /* Micro Spacing */
   --micro-spacing-sm: 24px;

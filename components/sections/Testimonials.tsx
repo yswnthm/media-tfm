@@ -74,18 +74,18 @@ export default function Testimonials() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                     viewport={{ once: true }}
-                    className="flex flex-col items-center justify-center max-w-[640px] mx-auto mb-16"
+                    className="flex flex-col items-start justify-start max-w-[640px] mb-24" // Left aligned, extra margin
                 >
-                    <div className="flex justify-center mb-6">
-                        <span className="border border-[#E5E5E5] bg-white py-1 px-4 rounded-full text-[12px] uppercase tracking-wider font-medium text-[#666]">
+                    <div className="flex justify-start mb-8">
+                        <span className="border border-[#E5E5E5] bg-white py-2 px-5 rounded-full text-[12px] uppercase tracking-wider font-medium text-carbon">
                             Client Stories
                         </span>
                     </div>
 
-                    <h2 className="text-carbon font-display italic text-center" style={{ fontSize: 'var(--text-h2)', lineHeight: '1.0' }}>
-                        Voices of Living Space
+                    <h2 className="text-carbon font-display italic text-left mb-6" style={{ fontSize: 'var(--text-h2)', lineHeight: '1.1' }}>
+                        Voices of<br />Living Space
                     </h2>
-                    <p className="text-center mt-6 text-[#666] leading-relaxed max-w-[480px]">
+                    <p className="text-left text-[#444] leading-relaxed max-w-[420px] text-[18px]">
                         Hear from those who now call our spaces home.
                     </p>
                 </motion.div>

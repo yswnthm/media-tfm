@@ -129,7 +129,7 @@ export default function PortfolioGrid() {
                                 <span>{caseStudyPreview.location}</span>
                                 <span>{caseStudyPreview.year}</span>
                             </div>
-                            <button className="bg-white text-black px-6 py-3 rounded text-[13px] font-medium tracking-wide uppercase hover:bg-[#F1F1F1] transition-colors">
+                            <button className="bg-white text-black px-8 py-4 rounded text-[13px] font-medium tracking-wide uppercase hover:bg-[#F1F1F1] transition-colors shadow-sm">
                                 Read Story
                             </button>
                         </div>
@@ -163,7 +163,7 @@ function ProjectCard({ project, height, isHero = false }: { project: any, height
 
                 {/* Optional Hover Overlay Reveal */}
                 <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
-                    <span className="bg-white/90 backdrop-blur-sm px-6 py-3 rounded-full text-[13px] uppercase tracking-wider font-medium transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100">
+                    <span className="bg-white/90 hover:bg-white backdrop-blur-sm px-8 py-4 rounded-full text-carbon text-[13px] uppercase tracking-wider font-medium translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100 shadow-sm hover:shadow-md hover:scale-105 pointer-events-auto">
                         View Project
                     </span>
                 </div>

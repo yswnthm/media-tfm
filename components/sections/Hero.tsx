@@ -93,16 +93,16 @@ export default function Hero() {
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                        className="col-span-12 lg:col-span-8 lg:col-start-2 pt-20 md:pt-0"
+                        className="col-span-12 lg:col-span-8 lg:col-start-2 pt-32 pb-20 md:pt-48 md:pb-32" // Increased vertical padding
                     >
                         {/* Headline */}
                         <h1
-                            className="text-white mb-8 font-display italic"
+                            className="text-white mb-12 font-display italic"
                             style={{
                                 fontSize: 'var(--text-hero)',
-                                lineHeight: '0.92',
-                                letterSpacing: '-0.03em',
-                                fontWeight: 600,
+                                lineHeight: 'var(--leading-hero)',
+                                letterSpacing: '-0.02em',
+                                fontWeight: 500, // Medium weight
                                 textShadow: '0 4px 24px rgba(0,0,0,0.3)',
                             }}
                         >
@@ -111,11 +111,11 @@ export default function Hero() {
 
                         {/* Subtext */}
                         <p
-                            className="text-[#F1F1F1] mb-10"
+                            className="text-[#F1F1F1] mb-14"
                             style={{
                                 fontSize: 'var(--text-body-lg)',
-                                lineHeight: '1.65',
-                                maxWidth: '480px',
+                                lineHeight: '1.75',
+                                maxWidth: '520px',
                                 textShadow: '0 2px 10px rgba(0,0,0,0.3)',
                             }}
                         >
