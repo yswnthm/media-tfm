@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import Image from 'next/image';
 
 const caseStudies = [
     {
@@ -38,7 +39,7 @@ function CaseStudyBlock({ study, index }: { study: typeof caseStudies[0]; index:
     return (
         <div
             ref={ref}
-            className="relative bg-white"
+            className="relative"
             style={{
                 minHeight: '1000px', // Reduced height per spec
                 paddingTop: '160px', // Reduced top gap
@@ -54,7 +55,7 @@ function CaseStudyBlock({ study, index }: { study: typeof caseStudies[0]; index:
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="text-[#777] uppercase block mb-4"
+                            className="text-tertiary uppercase block mb-4"
                             style={{
                                 fontSize: '12px',
                                 letterSpacing: '0.05em',
@@ -89,15 +90,15 @@ function CaseStudyBlock({ study, index }: { study: typeof caseStudies[0]; index:
                             className="space-y-3 mb-8 w-full max-w-[320px]"
                         >
                             <div className="flex justify-between border-b border-[#E5E5E5] pb-2">
-                                <span className="text-[#666] uppercase text-[12px] tracking-wider">Client</span>
+                                <span className="text-tertiary uppercase text-[12px] tracking-wider">Client</span>
                                 <span className="text-carbon text-[13px]">{study.client}</span>
                             </div>
                             <div className="flex justify-between border-b border-[#E5E5E5] pb-2">
-                                <span className="text-[#666] uppercase text-[12px] tracking-wider">Year</span>
+                                <span className="text-tertiary uppercase text-[12px] tracking-wider">Year</span>
                                 <span className="text-carbon text-[13px]">{study.year}</span>
                             </div>
                             <div className="flex justify-between border-b border-[#E5E5E5] pb-2">
-                                <span className="text-[#666] uppercase text-[12px] tracking-wider">Location</span>
+                                <span className="text-tertiary uppercase text-[12px] tracking-wider">Location</span>
                                 <span className="text-carbon text-[13px]">{study.location}</span>
                             </div>
                         </motion.div>
@@ -108,7 +109,7 @@ function CaseStudyBlock({ study, index }: { study: typeof caseStudies[0]; index:
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.3 }}
-                            className="text-[#444] mb-8 text-[16px] lg:text-[17px] leading-[1.65]"
+                            className="text-secondary mb-8 text-[16px] lg:text-[17px] leading-[1.65]"
                             style={{ maxWidth: '100%', fontFamily: 'var(--font-sans)' }} // 100% max width for mobile
                         >
                             {study.description}
@@ -133,10 +134,12 @@ function CaseStudyBlock({ study, index }: { study: typeof caseStudies[0]; index:
                             style={{ y: imageY }}
                             className="relative w-full h-[700px] rounded-xl overflow-hidden"
                         >
-                            <img
+                            <Image
                                 src={study.image}
                                 alt={study.title}
-                                className="w-full h-full object-cover"
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 66vw"
+                                className="object-cover"
                             />
                         </motion.div>
                     </div>

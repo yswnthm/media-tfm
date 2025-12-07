@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Manrope, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
+import CustomCursor from "@/components/ui/CustomCursor";
+
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
@@ -27,7 +29,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${manrope.variable} ${playfair.variable}`}>
-      <body>{children}</body>
+      <body className="cursor-none">
+        <CustomCursor />
+        {children}
+      </body>
     </html>
   );
 }

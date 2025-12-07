@@ -111,7 +111,7 @@ export default function Hero() {
 
                         {/* Subtext */}
                         <p
-                            className="text-[#F1F1F1] mb-14"
+                            className="text-white/90 mb-14"
                             style={{
                                 fontSize: 'var(--text-body-lg)',
                                 lineHeight: '1.75',

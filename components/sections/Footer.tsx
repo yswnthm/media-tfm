@@ -19,7 +19,7 @@ export default function Footer() {
                             ThoughtFlow Media
                         </h3>
                         <p
-                            className="text-[#666]"
+                            className="text-tertiary"
                             style={{
                                 fontSize: '14px',
                                 lineHeight: '1.6',
@@ -36,24 +36,24 @@ export default function Footer() {
 
                         {/* Navigation Group 1 */}
                         <div className="space-y-3">
-                            <span className="block text-[12px] uppercase tracking-wider text-[#999] mb-4">Studio</span>
-                            <a href="#work" className="block text-[#444] hover:text-carbon transition-colors text-[14px]">Work</a>
-                            <a href="#services" className="block text-[#444] hover:text-carbon transition-colors text-[14px]">Services</a>
-                            <a href="#about" className="block text-[#444] hover:text-carbon transition-colors text-[14px]">About</a>
+                            <span className="block text-[12px] uppercase tracking-wider text-tertiary mb-4">Studio</span>
+                            <a href="#work" className="block text-secondary hover:text-carbon transition-colors text-[14px]">Work</a>
+                            <a href="#services" className="block text-secondary hover:text-carbon transition-colors text-[14px]">Services</a>
+                            <a href="#about" className="block text-secondary hover:text-carbon transition-colors text-[14px]">About</a>
                         </div>
 
                         {/* Navigation Group 2 */}
                         <div className="space-y-3">
-                            <span className="block text-[12px] uppercase tracking-wider text-[#999] mb-4">Social</span>
-                            <a href="#" className="block text-[#444] hover:text-carbon transition-colors text-[14px]">Instagram</a>
-                            <a href="#" className="block text-[#444] hover:text-carbon transition-colors text-[14px]">Behance</a>
-                            <a href="#" className="block text-[#444] hover:text-carbon transition-colors text-[14px]">LinkedIn</a>
+                            <span className="block text-[12px] uppercase tracking-wider text-tertiary mb-4">Social</span>
+                            <a href="#" className="block text-secondary hover:text-carbon transition-colors text-[14px]">Instagram</a>
+                            <a href="#" className="block text-secondary hover:text-carbon transition-colors text-[14px]">Behance</a>
+                            <a href="#" className="block text-secondary hover:text-carbon transition-colors text-[14px]">LinkedIn</a>
                         </div>
 
                         {/* Contact */}
                         <div className="space-y-3">
-                            <span className="block text-[12px] uppercase tracking-wider text-[#999] mb-4">Contact</span>
-                            <a href="mailto:hello@thoughtflow.media" className="block text-[#444] hover:text-carbon transition-colors text-[14px]">hello@thoughtflow.media</a>
+                            <span className="block text-[12px] uppercase tracking-wider text-tertiary mb-4">Contact</span>
+                            <a href="mailto:hello@thoughtflow.media" className="block text-secondary hover:text-carbon transition-colors text-[14px]">hello@thoughtflow.media</a>
                         </div>
 
                     </div>
@@ -61,8 +61,8 @@ export default function Footer() {
 
                 {/* Bottom Row - Copyright */}
                 <div className="mt-24 pt-8 flex justify-between items-center">
-                    <p className="text-[#999] text-[12px]">© 2024 ThoughtFlow Media.</p>
-                    <p className="text-[#999] text-[12px]">All rights reserved.</p>
+                    <p className="text-tertiary text-[12px]">© 2024 ThoughtFlow Media.</p>
+                    <p className="text-tertiary text-[12px]">All rights reserved.</p>
                 </div>
             </div>
         </footer>

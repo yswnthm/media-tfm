@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 
 const workItems = [
     {
@@ -44,7 +45,7 @@ const caseStudyPreview = {
 
 export default function PortfolioGrid() {
     return (
-        <section className="section-spacing bg-white">
+        <section className="section-spacing">
             <div className="container relative" style={{ maxWidth: '1440px' }}>
 
                 {/* 1. Tight Header Block with Anchor Line */}
@@ -73,7 +74,7 @@ export default function PortfolioGrid() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.1 }}
-                            className="text-[#444]"
+                            className="text-secondary"
                             style={{ fontSize: 'var(--text-body-lg)', maxWidth: '420px' }}
                         >
                             A curated collection of interior spaces showcasing our approach to design, materiality, and spatial storytelling.
@@ -105,10 +106,12 @@ export default function PortfolioGrid() {
                     style={{ height: '600px' }}
                 >
                     <div className="absolute inset-0">
-                        <img
+                        <Image
                             src={caseStudyPreview.image}
                             alt={caseStudyPreview.title}
-                            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-[1.03]"
+                            fill
+                            sizes="100vw"
+                            className="object-cover transition-transform duration-1000 group-hover:scale-[1.03]"
                         />
                         <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500" />
                     </div>
@@ -155,10 +158,12 @@ function ProjectCard({ project, height, isHero = false }: { project: any, height
                 className="relative overflow-hidden rounded-lg w-full"
                 style={{ height, boxShadow: '0 12px 24px rgba(0,0,0,0.06)' }}
             >
-                <img
+                <Image
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-[1.04]"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-[1.04]"
                 />
 
                 {/* Optional Hover Overlay Reveal */}
@@ -179,14 +184,14 @@ function ProjectCard({ project, height, isHero = false }: { project: any, height
                         {project.title}
                     </h3>
                     <span
-                        className="text-[#999] text-[12px] uppercase tracking-[0.05em] font-medium transform translate-x-[-4px] group-hover:translate-x-0 transition-transform duration-300"
+                        className="text-tertiary text-[12px] uppercase tracking-[0.05em] font-medium transform translate-x-[-4px] group-hover:translate-x-0 transition-transform duration-300"
                     >
                         View →
                     </span>
                 </div>
 
                 {/* Metadata Cluster */}
-                <div className="flex gap-4 text-[#6A6A6A] text-[12px] uppercase tracking-[0.04em] font-medium font-sans">
+                <div className="flex gap-4 text-tertiary text-[12px] uppercase tracking-[0.04em] font-medium font-sans">
                     <span className="hover:text-carbon transition-colors">{project.category}</span>
                     <span className="text-[#E5E5E5]">•</span>
                     <span className="hover:text-carbon transition-colors">{project.year}</span>

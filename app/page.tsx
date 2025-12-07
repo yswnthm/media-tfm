@@ -16,7 +16,7 @@ import Footer from '../components/sections/Footer';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen">
       {/* Header is now part of Hero's marquee or we can add a sticky nav later. 
           For now, user requested Hero text acts as header. */}
 

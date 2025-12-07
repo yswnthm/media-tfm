@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 
 const renderStages = [
     { id: 1, label: 'Wireframe', image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1000&auto=format&fit=crop' },
@@ -20,7 +21,7 @@ export default function Craftsmanship() {
     }, []);
 
     return (
-        <section className="section-spacing bg-white">
+        <section className="section-spacing">
             <div className="container">
                 {/* Two-column split: 50/50 but with tighter spacing and better vertical alignment */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -46,7 +47,7 @@ export default function Craftsmanship() {
 
                         {/* Body - Manrope 17px */}
                         <p
-                            className="text-[#444] mb-10" // Reduced bottom margin
+                            className="text-secondary mb-10" // Reduced bottom margin
                             style={{
                                 fontSize: '17px',
                                 lineHeight: '1.65',
@@ -62,7 +63,7 @@ export default function Craftsmanship() {
                                 <h3 className="text-carbon uppercase mb-1 font-semibold text-[13px] tracking-[0.04em]">
                                     Real-Time Rendering
                                 </h3>
-                                <p className="text-[#666] text-[15px] leading-relaxed">
+                                <p className="text-tertiary text-[15px] leading-relaxed">
                                     GPU-accelerated visualization for instant feedback.
                                 </p>
                             </div>
@@ -70,7 +71,7 @@ export default function Craftsmanship() {
                                 <h3 className="text-carbon uppercase mb-1 font-semibold text-[13px] tracking-[0.04em]">
                                     Motion Design
                                 </h3>
-                                <p className="text-[#666] text-[15px] leading-relaxed">
+                                <p className="text-tertiary text-[15px] leading-relaxed">
                                     GSAP-powered animations for cinematic storytelling.
                                 </p>
                             </div>
@@ -78,7 +79,7 @@ export default function Craftsmanship() {
                                 <h3 className="text-carbon uppercase mb-1 font-semibold text-[13px] tracking-[0.04em]">
                                     Material Library
                                 </h3>
-                                <p className="text-[#666] text-[15px] leading-relaxed">
+                                <p className="text-tertiary text-[15px] leading-relaxed">
                                     Physically-based materials for authentic rendering.
                                 </p>
                             </div>
@@ -111,10 +112,12 @@ export default function Craftsmanship() {
                                     transition={{ duration: 0.8 }}
                                     className="absolute inset-0"
                                 >
-                                    <img
+                                    <Image
                                         src={stage.image}
                                         alt={stage.label}
-                                        className="w-full h-full object-cover"
+                                        fill
+                                        sizes="(max-width: 768px) 100vw, 540px"
+                                        className="object-cover"
                                     />
                                     {/* Label overlay */}
                                     <div className="absolute bottom-6 left-6">

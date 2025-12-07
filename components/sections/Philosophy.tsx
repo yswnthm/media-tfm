@@ -1,10 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 
 export default function Philosophy() {
     return (
-        <section className="bg-white section-spacing">
+        <section className="section-spacing">
             <div className="container overflow-hidden">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
 
@@ -33,7 +34,7 @@ export default function Philosophy() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.2 }}
-                            className="space-y-8 text-[#444] text-[18px] leading-[1.8]"
+                            className="space-y-8 text-secondary text-[18px] leading-[1.8]"
                         >
                             <p>
                                 We believe architecture is not static. It is a living, breathing entity that shapes how you feel, move, and interact.
@@ -53,10 +54,12 @@ export default function Philosophy() {
                             transition={{ duration: 1.0 }}
                             className="relative w-full h-[800px] overflow-hidden rounded-lg" // Increased height
                         >
-                            <img
+                            <Image
                                 src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1500&auto=format&fit=crop"
                                 alt="Architectural detail"
-                                className="w-full h-full object-cover rounded-md"
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 50vw"
+                                className="object-cover rounded-md"
                                 style={{
                                     boxShadow: '0 8px 30px rgba(0, 0, 0, 0.08)',
                                 }}

@@ -9,18 +9,27 @@
   /* ========== COLORS ========== */
   /* Strict Neutrals */
   --color-white: #FFFFFF;
+  --color-cream: #FDFBD4;
+  /* Premium Yellow-Cream Background */
   --color-carbon: #0B0B0B;
   --color-warm-gray: #EDEAE6;
   --color-soft-gray: #F5F5F5;
   --color-border-gray: #E5E5E5;
-  --color-text-gray: #6B6B6B;
+
+  /* Text Colors */
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #444444;
+  --color-text-tertiary: #777777;
+  --color-text-accent: #0B0B0B;
+  /* Carbon */
 
   /* Accent */
   --color-electric-blue: #0066FF;
 
   /* Semantic Colors */
-  --background: var(--color-white);
-  --foreground: var(--color-carbon);
+  --background: var(--color-cream);
+  /* Changed from white to cream */
+  --foreground: var(--color-text-primary);
   --neutral-bg: var(--color-warm-gray);
   --brand-blue: var(--color-electric-blue);
 
@@ -140,6 +149,22 @@ body {
   font-size: var(--text-body);
   line-height: var(--leading-relaxed);
   font-weight: var(--weight-regular);
+}
+
+.text-primary {
+  color: var(--color-text-primary);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-tertiary {
+  color: var(--color-text-tertiary);
+}
+
+.text-accent {
+  color: var(--color-text-accent);
 }
 
 /* ========== TYPOGRAPHY CLASSES ========== */

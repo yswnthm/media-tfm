@@ -85,7 +85,7 @@ export default function Testimonials() {
                     <h2 className="text-carbon font-display italic text-left mb-6" style={{ fontSize: 'var(--text-h2)', lineHeight: '1.1' }}>
                         Voices of<br />Living Space
                     </h2>
-                    <p className="text-left text-[#444] leading-relaxed max-w-[420px] text-[18px]">
+                    <p className="text-left text-secondary leading-relaxed max-w-[420px] text-[18px]">
                         Hear from those who now call our spaces home.
                     </p>
                 </motion.div>
