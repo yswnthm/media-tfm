@@ -20,14 +20,14 @@ export const TestimonialsColumn = (props: {
                     ease: "linear",
                     repeatType: "loop",
                 }}
-                className="flex flex-col gap-6 pb-6"
+                className="flex flex-col gap-8 pb-8"
             >
                 {[
                     ...new Array(2).fill(0).map((_, index) => (
                         <React.Fragment key={index}>
                             {props.testimonials.map(({ text, image, name, role }, i) => (
-                                <div className="p-8 rounded-3xl border border-[#E5E5E5] bg-white shadow-sm hover:shadow-md transition-shadow duration-300 max-w-xs w-full" key={i}>
-                                    <div className="text-[#444] leading-relaxed mb-6 text-[15px]">{text}</div>
+                                <div className="p-6 rounded-2xl border border-[#E5E5E5] bg-white shadow-sm hover:shadow-md transition-shadow duration-300 max-w-xs w-full" key={i}>
+                                    <div className="text-[#444] leading-relaxed mb-4 text-[15px]">{text}</div>
                                     <div className="flex items-center gap-3">
                                         <img
                                             width={40}
