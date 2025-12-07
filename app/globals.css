@@ -67,7 +67,8 @@
   --leading-display: 1.05;
   --leading-tight: 1.15;
   --leading-normal: 1.45;
-  --leading-relaxed: 1.55; /* ONLY used for body text, never global elements */
+  --leading-relaxed: 1.55;
+  /* ONLY used for body text, never global elements */
 
   /* ============================================
      SPACING (NO CHANGE NEEDED)
@@ -423,8 +424,10 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.875rem 2.5rem;          /* px-10 py-4 equivalent */
-  border-radius: 9999px;            /* pill */
+  padding: 0.875rem 2.5rem;
+  /* px-10 py-4 equivalent */
+  border-radius: 9999px;
+  /* pill */
   border: 1px solid #0b0b0b;
   background: transparent;
   color: #0b0b0b;
@@ -433,20 +436,41 @@ textarea {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  line-height: 1;                    /* prevents metric bleed */
+  line-height: 1;
+  /* prevents metric bleed */
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  transition: background 200ms ease, color 200ms ease, transform 120ms cubic-bezier(.4,0,.2,1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: background 200ms ease, color 200ms ease, transform 120ms cubic-bezier(.4, 0, .2, 1);
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
 }
 
 /* hover / focus */
-.tfm-button:hover { background: #0b0b0b; color: #ffffff; transform: translateY(-1px); }
-.tfm-button:active { transform: translateY(0); }
-.tfm-button:focus { outline: 3px solid rgba(11,11,11,0.12); outline-offset: 3px; }
+.tfm-button:hover {
+  background: #0b0b0b;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.tfm-button:active {
+  transform: translateY(0);
+}
+
+.tfm-button:focus {
+  outline: 3px solid rgba(11, 11, 11, 0.12);
+  outline-offset: 3px;
+}
+
 
 /* Prevent your custom global cursor rule from hiding keyboard focus for accessibility:
    If you really keep `cursor: none` globally, keyboard users still need focus. */
-.cursor-none .tfm-button:focus { outline: 3px solid rgba(11,11,11,0.12); outline-offset: 3px; }
+.cursor-none .tfm-button:focus {
+  outline: 3px solid rgba(11, 11, 11, 0.12);
+  outline-offset: 3px;
+}
+
+/* Performance Optimization */
+.will-smooth {
+  will-change: transform, opacity;
+}

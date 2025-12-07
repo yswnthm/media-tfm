@@ -67,16 +67,21 @@ const firstColumn = testimonials.slice(0, 3);
 const secondColumn = testimonials.slice(3, 6);
 const thirdColumn = testimonials.slice(6, 9);
 
+const blurDataURL = "data:image/gif;base64,R0lGODlhAQABAIAAAMLCwgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==";
+/* ... imports ... */
+import Image from "next/image";
+
 export default function Testimonials() {
     return (
         <section className="bg-background py-20 relative">
             <div className="container z-10 mx-auto">
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    viewport={{ once: true }}
-                    className="flex flex-col items-center justify-center max-w-[540px] mx-auto"
+                    viewport={{ once: true, margin: "-50px" }}
+                    className="flex flex-col items-center justify-center max-w-[540px] mx-auto will-smooth"
+                    style={{ opacity: 0, transform: 'translateY(20px)' }}
                 >
                     <div className="flex justify-center">
                         <div className="border border-border-gray py-1 px-4 rounded-lg text-sm text-secondary">Testimonials</div>
@@ -132,13 +137,17 @@ function TestimonialCard({ text, image, name, role }: { text: string; image: str
             <CardContent className="p-10">
                 <div className="text-[15px] leading-relaxed text-secondary">{text}</div>
                 <div className="flex items-center gap-3 mt-5">
-                    <img
-                        width={40}
-                        height={40}
-                        src={image}
-                        alt={name}
-                        className="h-10 w-10 rounded-full object-cover"
-                    />
+                    <div className="relative h-10 w-10 rounded-full overflow-hidden shrink-0">
+                        <Image
+                            src={image}
+                            alt={name}
+                            fill
+                            sizes="40px"
+                            className="object-cover"
+                            placeholder="blur"
+                            blurDataURL={blurDataURL}
+                        />
+                    </div>
                     <div className="flex flex-col">
                         <div className="font-medium tracking-tight leading-5 text-carbon text-[14px]">{name}</div>
                         <div className="leading-5 opacity-60 tracking-tight text-[12px] text-tertiary">{role}</div>

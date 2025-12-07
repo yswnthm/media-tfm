@@ -27,29 +27,39 @@ export default function Hero() {
 
             {/* Sticky Frosted Header */}
             <div className="fixed top-0 left-0 right-0 z-[100] py-4 border-b border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md">
-                <div className="overflow-hidden flex">
-                    <motion.div
-                        className="flex whitespace-nowrap gap-12 items-center"
-                        animate={{ x: [0, -1000] }}
-                        transition={{
-                            repeat: Infinity,
-                            ease: "linear",
-                            duration: 30,
-                        }}
-                    >
-                        {[...Array(6)].map((_, i) => (
-                            <div key={i} className="flex items-center gap-12">
-                                <span className="text-white font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
-                                    ThoughtFlowMedia Interiors
-                                </span>
-                                <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-                                <span className="text-white/70 font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
-                                    Architectural Motion
-                                </span>
-                                <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-                            </div>
-                        ))}
-                    </motion.div>
+                <div className="fixed top-0 left-0 right-0 z-[100] py-4 border-b border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md">
+                    <div className="overflow-hidden flex flex-nowrap relative w-full">
+                        {/* CSS-driven marquee (much smoother/lighter) */}
+                        <div className="flex whitespace-nowrap gap-12 items-center animate-marquee will-smooth" style={{ '--duration': '30s', '--gap': '3rem' } as any}>
+                            {[...Array(6)].map((_, i) => (
+                                <div key={i} className="flex items-center gap-12 shrink-0">
+                                    <span className="text-white font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
+                                        ThoughtFlowMedia Interiors
+                                    </span>
+                                    <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                                    <span className="text-white/70 font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
+                                        Architectural Motion
+                                    </span>
+                                    <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                                </div>
+                            ))}
+                        </div>
+                        {/* Duplicate for seamless loop */}
+                        <div className="flex whitespace-nowrap gap-12 items-center animate-marquee will-smooth" style={{ '--duration': '30s', '--gap': '3rem' } as any}>
+                            {[...Array(6)].map((_, i) => (
+                                <div key={i} className="flex items-center gap-12 shrink-0">
+                                    <span className="text-white font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
+                                        ThoughtFlowMedia Interiors
+                                    </span>
+                                    <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                                    <span className="text-white/70 font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
+                                        Architectural Motion
+                                    </span>
+                                    <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -90,10 +100,10 @@ export default function Hero() {
             <div className="container relative z-10 h-full flex flex-col justify-center px-6 md:px-0">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 w-full">
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                        className="col-span-12 lg:col-span-8 lg:col-start-2 pt-32 pb-20 md:pt-48 md:pb-32" // Increased vertical padding
+                        transition={{ type: "tween", ease: [0.16, 1, 0.3, 1], duration: 0.8 }}
+                        className="col-span-12 lg:col-span-8 lg:col-start-2 pt-32 pb-20 md:pt-48 md:pb-32 will-smooth" // Increased vertical padding
                     >
                         {/* Headline */}
                         <h1

@@ -29,6 +29,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${manrope.variable} ${playfair.variable}`}>
+      <head>
+        <link
+          rel="preload"
+          href="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2600&auto=format&fit=crop"
+          as="image"
+        />
+      </head>
       <body className="cursor-none">
         <CustomCursor />
         {children}
