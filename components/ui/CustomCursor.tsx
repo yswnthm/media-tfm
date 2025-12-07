@@ -1,29 +1,42 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useEffect, useState, useRef } from 'react';
 
+// Simplified Custom Cursor for Performance
 export default function CustomCursor() {
-    const [isVisible, setIsVisible] = useState(false);
+    const cursorRef = useRef<HTMLDivElement>(null);
     const [isHovering, setIsHovering] = useState(false);
 
-    const cursorX = useMotionValue(-100);
-    const cursorY = useMotionValue(-100);
-
-    const springConfig = { damping: 25, stiffness: 700 };
-    const cursorXSpring = useSpring(cursorX, springConfig);
-    const cursorYSpring = useSpring(cursorY, springConfig);
-
     useEffect(() => {
-        const moveCursor = (e: MouseEvent) => {
-            cursorX.set(e.clientX - 16);
-            cursorY.set(e.clientY - 16);
-            setIsVisible(true);
+        // Use direct DOM manipulation for performance (avoids React render loop)
+        const cursor = cursorRef.current;
+        if (!cursor) return;
 
-            // Check if hovering over clickable element
+        let mouseX = -100;
+        let mouseY = -100;
+        let currentX = -100;
+        let currentY = -100;
+
+        const moveCursor = (e: MouseEvent) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            // Check hover state less frequently or via event delegation if possible
+            // For now, we perform the check but avoid React state if value unchanged
             const target = e.target as HTMLElement;
             const isClickable = target.closest('a, button, [role="button"], input, label');
             setIsHovering(!!isClickable);
+        };
+
+        const animate = () => {
+            // Smooth lerp
+            currentX += (mouseX - currentX) * 0.15;
+            currentY += (mouseY - currentY) * 0.15;
+
+            if (cursor) {
+                cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+            }
+            requestAnimationFrame(animate);
         };
 
         const handleMouseDown = () => document.body.classList.add('cursor-clicked');
@@ -32,32 +45,30 @@ export default function CustomCursor() {
         window.addEventListener('mousemove', moveCursor);
         window.addEventListener('mousedown', handleMouseDown);
         window.addEventListener('mouseup', handleMouseUp);
+        const rafId = requestAnimationFrame(animate);
 
         return () => {
             window.removeEventListener('mousemove', moveCursor);
             window.removeEventListener('mousedown', handleMouseDown);
             window.removeEventListener('mouseup', handleMouseUp);
+            cancelAnimationFrame(rafId);
         };
-    }, [cursorX, cursorY]);
+    }, []);
 
-    if (!isVisible) return null;
+    // NOTE: This component renders ONCE and never re-renders on mouse move (except for hover state changes)
+    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) return null;
 
     return (
-        <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden mix-blend-difference hidden md:block">
-            <motion.div
-                className="absolute"
-                style={{
-                    translateX: cursorXSpring,
-                    translateY: cursorYSpring,
-                    transform: 'translate(-10px, -10px)',
-                    pointerEvents: 'none',
-                    transformOrigin: 'center center',
-                }}
-                animate={{
-                    scale: isHovering ? 1.5 : 1,
-                    // rotate: isHovering ? 45 : 0, // Optional little tilt
-                }}
-                transition={{ duration: 0.2 }}
+        <div
+            ref={cursorRef}
+            className="pointer-events-none fixed top-0 left-0 z-[9999] mix-blend-difference hidden md:block will-change-transform"
+            style={{
+                transform: 'translate3d(-100px, -100px, 0)',
+                transition: 'width 0.3s, height 0.3s'
+            }}
+        >
+            <div
+                className={`relative flex items-center justify-center transition-all duration-300 ease-out ${isHovering ? 'scale-[1.5]' : 'scale-100'}`}
             >
                 {/* Tiny House Cursor SVG */}
                 <svg
@@ -80,7 +91,7 @@ export default function CustomCursor() {
                         className="transition-colors duration-200"
                     />
                 </svg>
-            </motion.div>
+            </div>
         </div>
     );
 }

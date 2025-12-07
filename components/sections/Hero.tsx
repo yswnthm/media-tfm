@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ParallaxElement } from '../animations/ParallaxElement';
+import { cn } from '@/lib/utils';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const HERO_IMAGES = [
     'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2600&auto=format&fit=crop', // Original Warm
@@ -13,9 +14,11 @@ const HERO_IMAGES = [
 
 export default function Hero() {
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [mounted, setMounted] = useState(false);
 
     // Auto-carousel effect
     useEffect(() => {
+        setMounted(true);
         const timer = setInterval(() => {
             setCurrentIndex((prev) => (prev + 1) % HERO_IMAGES.length);
         }, 5000); // 5 seconds per slide
@@ -27,57 +30,55 @@ export default function Hero() {
 
             {/* Sticky Frosted Header */}
             <div className="fixed top-0 left-0 right-0 z-[100] py-4 border-b border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md">
-                <div className="fixed top-0 left-0 right-0 z-[100] py-4 border-b border-white/10 bg-[#0A0A0A]/80 backdrop-blur-md">
-                    <div className="overflow-hidden flex flex-nowrap relative w-full">
-                        {/* CSS-driven marquee (much smoother/lighter) */}
-                        <div className="flex whitespace-nowrap gap-12 items-center animate-marquee will-smooth" style={{ '--duration': '30s', '--gap': '3rem' } as any}>
-                            {[...Array(6)].map((_, i) => (
-                                <div key={i} className="flex items-center gap-12 shrink-0">
-                                    <span className="text-white font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
-                                        ThoughtFlowMedia Interiors
-                                    </span>
-                                    <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-                                    <span className="text-white/70 font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
-                                        Architectural Motion
-                                    </span>
-                                    <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-                                </div>
-                            ))}
-                        </div>
-                        {/* Duplicate for seamless loop */}
-                        <div className="flex whitespace-nowrap gap-12 items-center animate-marquee will-smooth" style={{ '--duration': '30s', '--gap': '3rem' } as any}>
-                            {[...Array(6)].map((_, i) => (
-                                <div key={i} className="flex items-center gap-12 shrink-0">
-                                    <span className="text-white font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
-                                        ThoughtFlowMedia Interiors
-                                    </span>
-                                    <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-                                    <span className="text-white/70 font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
-                                        Architectural Motion
-                                    </span>
-                                    <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-                                </div>
-                            ))}
-                        </div>
+                <div className="overflow-hidden flex flex-nowrap relative w-full">
+                    {/* CSS-driven marquee (much smoother/lighter) */}
+                    <div className="flex whitespace-nowrap gap-12 items-center animate-marquee will-smooth" style={{ '--duration': '30s', '--gap': '3rem' } as any}>
+                        {[...Array(6)].map((_, i) => (
+                            <div key={i} className="flex items-center gap-12 shrink-0">
+                                <span className="text-white font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
+                                    ThoughtFlowMedia Interiors
+                                </span>
+                                <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                                <span className="text-white/70 font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
+                                    Architectural Motion
+                                </span>
+                                <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                            </div>
+                        ))}
+                    </div>
+                    {/* Duplicate for seamless loop */}
+                    <div className="flex whitespace-nowrap gap-12 items-center animate-marquee will-smooth" style={{ '--duration': '30s', '--gap': '3rem' } as any}>
+                        {[...Array(6)].map((_, i) => (
+                            <div key={i} className="flex items-center gap-12 shrink-0">
+                                <span className="text-white font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
+                                    ThoughtFlowMedia Interiors
+                                </span>
+                                <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                                <span className="text-white/70 font-medium tracking-[0.2em] uppercase text-[12px] md:text-[13px]">
+                                    Architectural Motion
+                                </span>
+                                <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                            </div>
+                        ))}
                     </div>
                 </div>
             </div>
 
             {/* Background Carousel */}
             <ParallaxElement speed={0.05} className="absolute inset-0 z-0">
-                <AnimatePresence mode="popLayout">
-                    <motion.div
-                        key={currentIndex}
-                        initial={{ opacity: 0, scale: 1.1 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 1.5, ease: "easeInOut" }}
-                        className="absolute inset-0"
+                {HERO_IMAGES.map((img, idx) => (
+                    <div
+                        key={img}
+                        className={cn(
+                            "absolute inset-0 transition-opacity duration-[1500ms] ease-in-out",
+                            currentIndex === idx ? "opacity-100 z-10" : "opacity-0 z-0"
+                        )}
                     >
                         <div
-                            className="absolute inset-0 bg-cover bg-center"
+                            className="absolute inset-0 bg-cover bg-center transition-transform duration-[10000ms] ease-linear"
                             style={{
-                                backgroundImage: `url("${HERO_IMAGES[currentIndex]}")`,
+                                backgroundImage: `url("${img}")`,
+                                transform: currentIndex === idx ? 'scale(1.1)' : 'scale(1.0)', // Subtle zoom
                             }}
                         >
                             {/* Overlay Stack */}
@@ -89,21 +90,21 @@ export default function Hero() {
                                 }}
                             />
                         </div>
-                    </motion.div>
-                </AnimatePresence>
+                    </div>
+                ))}
             </ParallaxElement>
 
             {/* Micro-elements */}
             <div className="absolute top-32 right-32 w-[60px] h-[60px] bg-white/5 rounded-full blur-3xl pointer-events-none" />
 
             {/* Content Container */}
-            <div className="container relative z-10 h-full flex flex-col justify-center px-6 md:px-0">
+            <div className="container relative z-20 h-full flex flex-col justify-center px-6 md:px-0"> {/* z-20 to sit above images */}
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 w-full">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ type: "tween", ease: [0.16, 1, 0.3, 1], duration: 0.8 }}
-                        className="col-span-12 lg:col-span-8 lg:col-start-2 pt-32 pb-20 md:pt-48 md:pb-32 will-smooth" // Increased vertical padding
+                    <div
+                        className={cn(
+                            "col-span-12 lg:col-span-8 lg:col-start-2 pt-32 pb-20 md:pt-48 md:pb-32 will-smooth intro-reveal-base",
+                            mounted && "intro-reveal-visible"
+                        )}
                     >
                         {/* Headline */}
                         <h1
@@ -133,10 +134,8 @@ export default function Hero() {
                         </p>
 
                         {/* CTA - Responsive full width on mobile, auto on desktop */}
-                        <motion.button
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            className="bg-white text-black font-semibold w-full md:w-auto"
+                        <button
+                            className="bg-white text-black font-semibold w-full md:w-auto hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
                             style={{
                                 height: '48px',
                                 padding: '12px 28px',
@@ -146,7 +145,7 @@ export default function Hero() {
                             }}
                         >
                             View Work →
-                        </motion.button>
+                        </button>
 
                         {/* Carousel Indicators */}
                         <div className="flex gap-3 mt-12 md:mt-16">
@@ -159,7 +158,7 @@ export default function Hero() {
                                 />
                             ))}
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
         </section>

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Manrope, Playfair_Display } from "next/font/google";
 import "./globals.css";
-
 import CustomCursor from "@/components/ui/CustomCursor";
+
 
 const manrope = Manrope({
   subsets: ["latin"],
