@@ -6,119 +6,109 @@
    ============================================ */
 
 :root {
-  /* ========== COLORS ========== */
-  /* Strict Neutrals */
-  --color-white: #FFFFFF;
-  --color-cream: #FDFBD4;
-  /* Premium Yellow-Cream Background */
-  --color-carbon: #0B0B0B;
-  --color-warm-gray: #EDEAE6;
-  --color-soft-gray: #F5F5F5;
-  --color-border-gray: #E5E5E5;
+  /* ============================================
+     COLORS
+     ============================================ */
 
-  /* Text Colors */
-  --color-text-primary: #1A1A1A;
+  --color-white: #ffffff;
+  --color-cream: #fdfbd4;
+  --color-carbon: #0b0b0b;
+  --color-warm-gray: #edeae6;
+  --color-soft-gray: #f5f5f5;
+  --color-border-gray: #e5e5e5;
+
+  --color-text-primary: #1a1a1a;
   --color-text-secondary: #444444;
   --color-text-tertiary: #777777;
-  --color-text-accent: #0B0B0B;
-  /* Carbon */
+  --color-text-accent: #0b0b0b;
 
-  /* Accent */
-  --color-electric-blue: #0066FF;
+  --color-electric-blue: #0066ff;
 
-  /* Semantic Colors */
   --background: var(--color-cream);
-  /* Changed from white to cream */
   --foreground: var(--color-text-primary);
-  --neutral-bg: var(--color-warm-gray);
-  --brand-blue: var(--color-electric-blue);
 
-  /* ========== TYPOGRAPHY ========== */
-  /* Font Families */
+  /* ============================================
+     TYPOGRAPHY (FIXED)
+     ============================================ */
+
+  /* Family */
   --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-playfair), Georgia, serif;
 
-  /* Type Scale - Figma Spec */
-  /* Responsive Typography Scale (Liquid) - Reduced Hero by ~15% */
+  /* Font Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Display Scale */
   --text-display: clamp(48px, 6vw, 100px);
-  /* Was 120px */
   --text-hero: clamp(36px, 4.5vw, 82px);
-  /* Was 96px */
   --text-h1: clamp(32px, 3.5vw, 64px);
   --text-h2: clamp(28px, 3vw, 52px);
   --text-h3: clamp(24px, 2.5vw, 42px);
 
+  /* Body Scale */
   --text-body-lg: clamp(16px, 1.2vw, 18px);
   --text-body: 16px;
   --text-label: 13px;
   --text-micro: 12px;
 
-  /* Letter Spacing - Figma Spec */
+  /* Letter Spacing */
   --tracking-tight: -0.02em;
   --tracking-normal: 0em;
   --tracking-wide: 0.04em;
   --tracking-wider: 0.05em;
 
-  /* Line Heights - Figma Spec */
-  --leading-hero: 1.05;
-  /* Increased breathing room */
-  --leading-tight: 1.1;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.75;
-  /* Increased for better read */
+  /* Line Heights
+     CRITICAL FIX:
+     Your original values were TOO HIGH and were breaking spacing inside components.
+  */
+  --leading-display: 1.05;
+  --leading-tight: 1.15;
+  --leading-normal: 1.45;
+  --leading-relaxed: 1.55; /* ONLY used for body text, never global elements */
 
-  /* Font Weights - Strict Discipline */
-  --weight-regular: 400;
-  --weight-medium: 500;
-  /* Removed bold to enforce luxury lightness */
-  --weight-semibold: 500;
-  /* Map semibold to medium for consistency */
-  --weight-bold: 500;
-  /* Map bold to medium */
+  /* ============================================
+     SPACING (NO CHANGE NEEDED)
+     ============================================ */
 
-  /* ========== SPACING ========== */
-  /* Grid System - Figma Spec */
   --container-max: 1440px;
   --column-count: 12;
   --column-gap: 32px;
-  /* Increased from 24px */
+
   --outer-margin: 160px;
   --outer-margin-mobile: 24px;
 
-  /* Vertical Rhythm - Refined */
   --section-spacing: 200px;
-  /* Increased from 160px for "double" feel */
   --section-spacing-bottom: 160px;
   --section-spacing-mobile: 100px;
   --section-inner: 64px;
-  /* Increased from 48px */
 
   --grid-gap-lg: 64px;
-  /* Increased for full width images feel */
   --grid-gap: 48px;
-  /* Increased from 32px */
 
-  /* Micro Spacing */
   --micro-spacing-sm: 24px;
   --micro-spacing-md: 32px;
   --micro-spacing-lg: 48px;
   --micro-spacing-xl: 64px;
 
-  /* ========== EFFECTS ========== */
-  /* Shadows */
+  /* ============================================
+     EFFECTS
+     ============================================ */
+
   --shadow-subtle: 0 8px 30px rgba(0, 0, 0, 0.06);
   --shadow-medium: 0 12px 40px rgba(0, 0, 0, 0.08);
 
-  /* Border Radius */
   --radius-card: 12px;
   --radius-button: 8px;
   --radius-small: 6px;
 
-  /* Transitions */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
 }
+
 
 @theme inline {
   --color-background: var(--background);
@@ -126,6 +116,35 @@
   --color-neutral-bg: var(--neutral-bg);
   --color-brand-blue: var(--brand-blue);
   --font-sans: var(--font-sans);
+
+  /* Marquee Animations */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--duration) linear infinite;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
 }
 
 /* ========== GLOBAL STYLES ========== */
@@ -149,6 +168,59 @@ body {
   font-size: var(--text-body);
   line-height: var(--leading-relaxed);
   font-weight: var(--weight-regular);
+}
+
+a,
+button,
+[role="button"],
+input,
+label,
+select,
+textarea {
+  cursor: none !important;
+}
+
+/* Custom Scrollbar - Golden */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  /* Premium Gold */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A028;
+}
+
+/* Footer Link Animation - Line Coming Down */
+.footer-link {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.footer-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  bottom: 0px;
+}
+
+.footer-link:hover .footer-line {
+  transform: translateY(0);
+  opacity: 1;
 }
 
 .text-primary {
@@ -272,6 +344,10 @@ body {
   }
 }
 
+.bg-cream {
+  background-color: var(--color-cream);
+}
+
 /* ========== COMPONENT STYLES ========== */
 
 .card-premium {
@@ -340,3 +416,37 @@ body {
 .animate-fade-in-up {
   animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
+
+/* --- TFM: guaranteed button style (pure CSS, not Tailwind) --- */
+.tfm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2.5rem;          /* px-10 py-4 equivalent */
+  border-radius: 9999px;            /* pill */
+  border: 1px solid #0b0b0b;
+  background: transparent;
+  color: #0b0b0b;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;                    /* prevents metric bleed */
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: background 200ms ease, color 200ms ease, transform 120ms cubic-bezier(.4,0,.2,1);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* hover / focus */
+.tfm-button:hover { background: #0b0b0b; color: #ffffff; transform: translateY(-1px); }
+.tfm-button:active { transform: translateY(0); }
+.tfm-button:focus { outline: 3px solid rgba(11,11,11,0.12); outline-offset: 3px; }
+
+/* Prevent your custom global cursor rule from hiding keyboard focus for accessibility:
+   If you really keep `cursor: none` globally, keyboard users still need focus. */
+.cursor-none .tfm-button:focus { outline: 3px solid rgba(11,11,11,0.12); outline-offset: 3px; }

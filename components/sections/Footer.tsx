@@ -37,23 +37,44 @@ export default function Footer() {
                         {/* Navigation Group 1 */}
                         <div className="space-y-3">
                             <span className="block text-[12px] uppercase tracking-wider text-tertiary mb-4">Studio</span>
-                            <a href="#work" className="block text-secondary hover:text-carbon transition-colors text-[14px]">Work</a>
-                            <a href="#services" className="block text-secondary hover:text-carbon transition-colors text-[14px]">Services</a>
-                            <a href="#about" className="block text-secondary hover:text-carbon transition-colors text-[14px]">About</a>
+                            <a href="#work" className="block text-secondary hover:text-carbon transition-colors text-[14px] footer-link">
+                                Work
+                                <span className="footer-line"></span>
+                            </a>
+                            <a href="#services" className="block text-secondary hover:text-carbon transition-colors text-[14px] footer-link">
+                                Services
+                                <span className="footer-line"></span>
+                            </a>
+                            <a href="#about" className="block text-secondary hover:text-carbon transition-colors text-[14px] footer-link">
+                                About
+                                <span className="footer-line"></span>
+                            </a>
                         </div>
 
                         {/* Navigation Group 2 */}
                         <div className="space-y-3">
                             <span className="block text-[12px] uppercase tracking-wider text-tertiary mb-4">Social</span>
-                            <a href="#" className="block text-secondary hover:text-carbon transition-colors text-[14px]">Instagram</a>
-                            <a href="#" className="block text-secondary hover:text-carbon transition-colors text-[14px]">Behance</a>
-                            <a href="#" className="block text-secondary hover:text-carbon transition-colors text-[14px]">LinkedIn</a>
+                            <a href="#" className="block text-secondary hover:text-carbon transition-colors text-[14px] footer-link">
+                                Instagram
+                                <span className="footer-line"></span>
+                            </a>
+                            <a href="#" className="block text-secondary hover:text-carbon transition-colors text-[14px] footer-link">
+                                Behance
+                                <span className="footer-line"></span>
+                            </a>
+                            <a href="#" className="block text-secondary hover:text-carbon transition-colors text-[14px] footer-link">
+                                LinkedIn
+                                <span className="footer-line"></span>
+                            </a>
                         </div>
 
                         {/* Contact */}
                         <div className="space-y-3">
                             <span className="block text-[12px] uppercase tracking-wider text-tertiary mb-4">Contact</span>
-                            <a href="mailto:hello@thoughtflow.media" className="block text-secondary hover:text-carbon transition-colors text-[14px]">hello@thoughtflow.media</a>
+                            <a href="mailto:hello@thoughtflow.media" className="block text-secondary hover:text-carbon transition-colors text-[14px] footer-link">
+                                hello@thoughtflow.media
+                                <span className="footer-line"></span>
+                            </a>
                         </div>
 
                     </div>

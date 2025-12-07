@@ -1,7 +1,9 @@
 'use client';
 
-import { TestimonialsColumn } from "../ui/TestimonialsColumn";
+import { Marquee } from "../ui/marquee";
+import { Card, CardContent } from "../ui/Card";
 import { motion } from "framer-motion";
+
 
 const testimonials = [
     {
@@ -67,35 +69,82 @@ const thirdColumn = testimonials.slice(6, 9);
 
 export default function Testimonials() {
     return (
-        <section className="bg-[#FAFAF9] relative section-spacing overflow-hidden">
-            <div className="container relative z-10 mx-auto">
+        <section className="bg-background py-20 relative">
+            <div className="container z-10 mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                     viewport={{ once: true }}
-                    className="flex flex-col items-start justify-start max-w-[640px] mb-24" // Left aligned, extra margin
+                    className="flex flex-col items-center justify-center max-w-[540px] mx-auto"
                 >
-                    <div className="flex justify-start mb-8">
-                        <span className="border border-[#E5E5E5] bg-white py-2 px-5 rounded-full text-[12px] uppercase tracking-wider font-medium text-carbon">
-                            Client Stories
-                        </span>
+                    <div className="flex justify-center">
+                        <div className="border border-border-gray py-1 px-4 rounded-lg text-sm text-secondary">Testimonials</div>
                     </div>
 
-                    <h2 className="text-carbon font-display italic text-left mb-6" style={{ fontSize: 'var(--text-h2)', lineHeight: '1.1' }}>
-                        Voices of<br />Living Space
+                    <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5 text-carbon text-center">
+                        What our users say
                     </h2>
-                    <p className="text-left text-secondary leading-relaxed max-w-[420px] text-[18px]">
-                        Hear from those who now call our spaces home.
+                    <p className="text-center mt-5 opacity-75 text-secondary">
+                        See what our customers have to say about us.
                     </p>
                 </motion.div>
 
-                <div className="flex justify-center gap-6 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] max-h-[800px] overflow-hidden">
-                    <TestimonialsColumn testimonials={firstColumn} duration={25} />
-                    <TestimonialsColumn testimonials={secondColumn} className="hidden md:block translate-y-[-200px]" duration={30} />
-                    <TestimonialsColumn testimonials={thirdColumn} className="hidden lg:block" duration={28} />
+                <div className="flex h-[800px] w-full flex-row items-center justify-center overflow-hidden [perspective:300px]">
+                    <div
+                        className="flex flex-row items-center gap-6"
+                        style={{
+                            transform:
+                                'translateX(-10px) translateY(0px) translateZ(-10px) rotateX(10deg) rotateY(-5deg) rotateZ(5deg)',
+                        }}
+                    >
+                        <Marquee vertical pauseOnHover className="[--duration:20s] [--gap:1.5rem] h-[800px]">
+                            {firstColumn.map((item, index) => (
+                                <TestimonialCard key={index} {...item} />
+                            ))}
+                        </Marquee>
+                        <Marquee vertical reverse pauseOnHover className="[--duration:20s] [--gap:1.5rem] h-[800px] hidden md:flex">
+                            {secondColumn.map((item, index) => (
+                                <TestimonialCard key={index} {...item} />
+                            ))}
+                        </Marquee>
+                        <Marquee vertical pauseOnHover className="[--duration:20s] [--gap:1.5rem] h-[800px] hidden lg:flex">
+                            {thirdColumn.map((item, index) => (
+                                <TestimonialCard key={index} {...item} />
+                            ))}
+                        </Marquee>
+                    </div>
+
+                    {/* Gradient overlays */}
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-background"></div>
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-background"></div>
+                    <div className="pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-gradient-to-r from-background"></div>
+                    <div className="pointer-events-none absolute inset-y-0 right-0 w-1/6 bg-gradient-to-l from-background"></div>
                 </div>
             </div>
         </section>
     );
 };
+
+function TestimonialCard({ text, image, name, role }: { text: string; image: string; name: string; role: string }) {
+    return (
+        <Card className="rounded-3xl border border-gray-100 bg-white/50 shadow-lg shadow-black/5 max-w-xs w-full p-0">
+            <CardContent className="p-10">
+                <div className="text-[15px] leading-relaxed text-secondary">{text}</div>
+                <div className="flex items-center gap-3 mt-5">
+                    <img
+                        width={40}
+                        height={40}
+                        src={image}
+                        alt={name}
+                        className="h-10 w-10 rounded-full object-cover"
+                    />
+                    <div className="flex flex-col">
+                        <div className="font-medium tracking-tight leading-5 text-carbon text-[14px]">{name}</div>
+                        <div className="leading-5 opacity-60 tracking-tight text-[12px] text-tertiary">{role}</div>
+                    </div>
+                </div>
+            </CardContent>
+        </Card>
+    );
+}

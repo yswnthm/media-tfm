@@ -5,6 +5,8 @@ import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export default function CustomCursor() {
     const [isVisible, setIsVisible] = useState(false);
+    const [isHovering, setIsHovering] = useState(false);
+
     const cursorX = useMotionValue(-100);
     const cursorY = useMotionValue(-100);
 
@@ -17,6 +19,11 @@ export default function CustomCursor() {
             cursorX.set(e.clientX - 16);
             cursorY.set(e.clientY - 16);
             setIsVisible(true);
+
+            // Check if hovering over clickable element
+            const target = e.target as HTMLElement;
+            const isClickable = target.closest('a, button, [role="button"], input, label');
+            setIsHovering(!!isClickable);
         };
 
         const handleMouseDown = () => document.body.classList.add('cursor-clicked');
@@ -44,7 +51,13 @@ export default function CustomCursor() {
                     translateY: cursorYSpring,
                     transform: 'translate(-10px, -10px)',
                     pointerEvents: 'none',
+                    transformOrigin: 'center center',
                 }}
+                animate={{
+                    scale: isHovering ? 1.5 : 1,
+                    // rotate: isHovering ? 45 : 0, // Optional little tilt
+                }}
+                transition={{ duration: 0.2 }}
             >
                 {/* Tiny House Cursor SVG */}
                 <svg
@@ -60,10 +73,11 @@ export default function CustomCursor() {
                 >
                     <path
                         d="M3 9.5L12 2L21 9.5V21C21 21.5523 20.5523 22 20 22H15V14H9V22H4C3.44772 22 3 21.5523 3 21V9.5Z"
-                        fill="white"
-                        stroke="#D4AF37" /* Golden border */
+                        fill={isHovering ? "#D4AF37" : "white"} /* Fill gold on hover */
+                        stroke={isHovering ? "white" : "#D4AF37"} /* Invert border on hover */
                         strokeWidth="1.5"
                         strokeLinejoin="round"
+                        className="transition-colors duration-200"
                     />
                 </svg>
             </motion.div>

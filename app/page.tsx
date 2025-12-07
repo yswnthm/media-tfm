@@ -14,12 +14,16 @@ import Footer from '../components/sections/Footer';
 // Dynamic import for heavy 3D components if needed later, but current sections are mainly 2D/Video
 // const BentoGrid = dynamic(() => import('../components/sections/BentoGrid'), { ssr: false });
 
+import MainLayout from '../components/layout/MainLayout';
+
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      {/* Header is now part of Hero's marquee or we can add a sticky nav later. 
-          For now, user requested Hero text acts as header. */}
-
+    <MainLayout>
+      {/* 
+          Page Structure 
+          - All sections are stacked vertically via MainLayout's flex-col
+          - Background is controlled globally by MainLayout
+      */}
       <Hero />
       <Philosophy />
       <PortfolioGrid />
@@ -27,6 +31,6 @@ export default function Home() {
       <CaseStudies />
       <Testimonials />
       <Footer />
-    </main>
+    </MainLayout>
   );
 }
