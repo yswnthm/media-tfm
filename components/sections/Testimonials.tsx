@@ -96,12 +96,13 @@ export default function Testimonials() {
                     </p>
                 </div>
 
-                <div className="flex h-[800px] w-full flex-row items-center justify-center overflow-hidden [perspective:300px] will-change-transform">
+                <div className="flex h-[800px] w-full flex-row items-center justify-center overflow-hidden [perspective:300px] will-change-transform contain-paint">
                     <div
-                        className="flex flex-row items-center gap-8 will-change-transform"
+                        className="flex flex-row items-center gap-8 will-change-transform gpu-force"
                         style={{
                             transform:
-                                'translateX(-10px) translateY(0px) translateZ(-10px) rotateX(10deg) rotateY(-5deg) rotateZ(5deg)'
+                                'translateX(-10px) translateY(0px) translateZ(-10px) rotateX(10deg) rotateY(-5deg) rotateZ(5deg)',
+                            transformStyle: 'preserve-3d',
                         }}
                     >
                         <Marquee vertical pauseOnHover className="[--duration:25s] [--gap:2rem] h-[800px]">
@@ -134,9 +135,9 @@ export default function Testimonials() {
 
 function TestimonialCard({ text, image, name, role }: { text: string; image: string; name: string; role: string }) {
     return (
-        <Card className="rounded-3xl border border-black/[0.03] bg-white/60 backdrop-blur-sm shadow-[0_8px_30px_rgb(0,0,0,0.04)] max-w-xs w-full p-0 transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
+        <Card className="rounded-3xl border border-black/[0.03] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] max-w-xs w-full p-0 transition-transform duration-300 hover:scale-[1.02] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
             <CardContent className="p-8">
-                <div className="text-[15px] leading-[1.8] text-secondary/90 font-light">{text}</div>
+                <div className="text-[15px] leading-[1.8] text-secondary/90 font-light translate-z-0">{text}</div>
                 <div className="flex items-center gap-4 mt-6 pt-6 border-t border-black/[0.03]">
                     <div className="relative h-11 w-11 rounded-full overflow-hidden shrink-0 ring-1 ring-black/5">
                         <Image
