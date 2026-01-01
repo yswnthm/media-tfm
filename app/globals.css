@@ -34,6 +34,7 @@
   /* Family */
   --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-playfair), Georgia, serif;
+  --font-script: var(--font-italianno), cursive;
 
   /* Font Weights */
   --weight-regular: 400;
@@ -117,6 +118,7 @@
   --color-neutral-bg: var(--neutral-bg);
   --color-brand-blue: var(--brand-blue);
   --font-sans: var(--font-sans);
+  --font-script: var(--font-script);
 
   /* Marquee Animations */
   @keyframes marquee {
@@ -180,7 +182,9 @@ button,
 input,
 label,
 select,
-textarea {
+textarea,
+.cursor-pointer,
+[class*="cursor-"] {
   cursor: none !important;
 }
 
@@ -317,6 +321,12 @@ textarea {
   .text-h3 {
     font-size: var(--text-h3-mobile);
   }
+}
+
+.font-script {
+  font-family: var(--font-script);
+  font-style: normal !important;
+  /* Script fonts are usually already cursive/italic style */
 }
 
 /* ========== UTILITY CLASSES ========== */

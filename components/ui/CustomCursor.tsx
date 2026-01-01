@@ -24,7 +24,8 @@ export default function CustomCursor() {
             // Check hover state less frequently or via event delegation if possible
             // For now, we perform the check but avoid React state if value unchanged
             const target = e.target as HTMLElement;
-            const isClickable = target.closest('a, button, [role="button"], input, label');
+            const style = window.getComputedStyle(target);
+            const isClickable = target.closest('a, button, [role="button"], input, label') || style.cursor === 'pointer';
             setIsHovering(!!isClickable);
         };
 

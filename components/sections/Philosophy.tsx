@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { cn } from '@/lib/utils';
+import { ScriptText } from '../ui/ScriptText';
 
 const blurDataURL = "data:image/gif;base64,R0lGODlhAQABAIAAAMLCwgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -31,16 +32,13 @@ export default function Philosophy() {
                                 className="text-carbon font-display italic mb-12 will-smooth"
                                 style={{ fontSize: 'var(--text-h2)', lineHeight: '1.1' }}
                             >
-                                Spaces that<br />breathe and<br />flow.
+                                Spaces that<br /><ScriptText>breathe</ScriptText>.
                             </h2>
                             <div
                                 className="space-y-8 text-secondary text-[18px] leading-[1.8] will-smooth"
                             >
                                 <p>
-                                    We believe architecture is not static. It is a living, breathing entity that shapes how you feel, move, and interact.
-                                </p>
-                                <p>
-                                    Our process strips away the unnecessary, focusing on light, volume, and honest materials. We don't just decorate rooms; we choreograph spatial experiences.
+                                    We design how you live. Stripping away the excess to leave only what matters: light, volume, and honest materials.
                                 </p>
                             </div>
                         </div>

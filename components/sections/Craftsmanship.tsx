@@ -47,44 +47,47 @@ export default function Craftsmanship() {
                                 fontWeight: 400,
                             }}
                         >
-                            Digital Craftsmanship
+                            See it before<br />it's real.
                         </h2>
 
                         {/* Body - Text Density Fix */}
                         <div className="max-w-[520px]"> {/* Rule: Max width 480px */}
                             <p
-                                className="text-secondary mb-12 leading-[1.7]" // Rule: Leading 1.7
+                                className="text-secondary leading-[1.7]" // Rule: Leading 1.7
                                 style={{
                                     fontSize: '17px', // Rule: Mobile Body 16px
                                 }}
                             >
-                                Our process combines architectural rigor with cutting-edge technology to deliver photorealistic visualizations and interactive experiences.
+                                A zero-guess process. Walk through your future home long before construction begins.
                             </p>
+
+                            {/* Guaranteed Spacer */}
+                            <div className="h-8 w-full" />
 
                             {/* Capabilities list */}
                             <div className="space-y-8">
                                 <div>
                                     <h3 className="text-carbon uppercase mb-3 font-medium text-[13px] tracking-[0.08em]">
-                                        Real-Time Rendering
+                                        Instant Clarity
                                     </h3>
                                     <p className="text-tertiary text-[16px] leading-[1.8] font-light">
-                                        GPU-accelerated visualization for instant feedback.
+                                        See every shadow and reflection in real-time.
                                     </p>
                                 </div>
                                 <div>
                                     <h3 className="text-carbon uppercase mb-3 font-medium text-[13px] tracking-[0.08em]">
-                                        Motion Design
+                                        Visual Storytelling
                                     </h3>
                                     <p className="text-tertiary text-[16px] leading-[1.8] font-light">
-                                        GSAP-powered animations for cinematic storytelling.
+                                        Understand the flow before the first brick is laid.
                                     </p>
                                 </div>
                                 <div>
                                     <h3 className="text-carbon uppercase mb-3 font-medium text-[13px] tracking-[0.08em]">
-                                        Material Library
+                                        Tactile Honesty
                                     </h3>
                                     <p className="text-tertiary text-[16px] leading-[1.8] font-light">
-                                        Physically-based materials for authentic rendering.
+                                        Experience real materials in their true environment.
                                     </p>
                                 </div>
                             </div>

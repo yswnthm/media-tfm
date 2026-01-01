@@ -4,8 +4,6 @@ export default function Footer() {
     return (
         <footer className="bg-[#FAFAF9] relative" style={{ minHeight: '320px', padding: '80px 0' }}>
             <div className="container" style={{ maxWidth: '1440px' }}>
-                {/* Horizontal Divider - Full width */}
-                <div className="w-full border-t border-[#E5E5E5] mb-12" />
 
                 {/* Main Content - Two Column Split (Left / Right) */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start justify-between">

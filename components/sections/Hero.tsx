@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { ParallaxElement } from '../animations/ParallaxElement';
 import { cn } from '@/lib/utils';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { ScriptText } from '../ui/ScriptText';
 
 const HERO_IMAGES = [
     'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2600&auto=format&fit=crop', // Original Warm
@@ -111,13 +112,13 @@ export default function Hero() {
                             className="text-white mb-12 font-display italic"
                             style={{
                                 fontSize: 'var(--text-hero)',
-                                lineHeight: 'var(--leading-hero)',
+                                lineHeight: '1.1',
                                 letterSpacing: '-0.02em',
                                 fontWeight: 500, // Medium weight
                                 textShadow: '0 4px 24px rgba(0,0,0,0.3)',
                             }}
                         >
-                            Design That<br />Moves With You.
+                            Design that feels <br />like <ScriptText className="text-white/90">home.</ScriptText>
                         </h1>
 
                         {/* Subtext */}
@@ -130,7 +131,7 @@ export default function Hero() {
                                 textShadow: '0 2px 10px rgba(0,0,0,0.3)',
                             }}
                         >
-                            Precision, craftsmanship, and architecture-driven motion for interior spaces that breathe.
+                            We craft environments that move with your life. No noise, just flow.
                         </p>
 
                         {/* CTA - Responsive full width on mobile, auto on desktop */}
@@ -144,20 +145,9 @@ export default function Hero() {
                                 fontFamily: 'var(--font-sans)',
                             }}
                         >
-                            View Work →
+                            Explore Work →
                         </button>
 
-                        {/* Carousel Indicators */}
-                        <div className="flex gap-3 mt-12 md:mt-16">
-                            {HERO_IMAGES.map((_, idx) => (
-                                <button
-                                    key={idx}
-                                    onClick={() => setCurrentIndex(idx)}
-                                    className={`h-1 rounded-full transition-all duration-500 ${idx === currentIndex ? 'w-8 bg-white' : 'w-2 bg-white/30'
-                                        }`}
-                                />
-                            ))}
-                        </div>
                     </div>
                 </div>
             </div>

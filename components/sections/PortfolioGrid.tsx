@@ -61,9 +61,8 @@ export default function PortfolioGrid() {
                 {/* HEADER */}
                 <div
                     ref={headerRef}
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-16 lg:mb-24 relative items-end"
+                    className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-24 lg:mb-36 relative items-end"
                 >
-                    <div className="absolute left-[calc(33.333%+12px)] top-0 bottom-0 w-[1px] bg-[#E5E5E5] hidden lg:block" />
 
                     <div className="lg:col-span-4 lg:pr-12">
                         <h2
@@ -89,22 +88,20 @@ export default function PortfolioGrid() {
                             )}
                             style={{ fontSize: 'var(--text-body-lg)', maxWidth: '420px' }}
                         >
-                            A curated collection of interior spaces showcasing our approach to design, materiality, and spatial storytelling.
+                            Quiet luxury for families who value detail.
                         </p>
                     </div>
                 </div>
 
-                {/* GRID */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-12 lg:mb-32">
-                    <div className="lg:col-span-8">
-                        <ProjectCard project={workItems[0]} aspectRatio="6/5" />
-                    </div>
-
-                    <div className="lg:col-span-4 flex flex-col gap-12">
-                        <ProjectCard project={workItems[1]} aspectRatio="6/5" />
-                        <ProjectCard project={workItems[2]} aspectRatio="6/5" />
-                    </div>
+                {/* GRID - Equal 3-Column Layout */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 items-start">
+                    {workItems.map((project) => (
+                        <ProjectCard key={project.id} project={project} aspectRatio="4/5" />
+                    ))}
                 </div>
+
+                {/* EPDIC SPACER - Ensuring the gap is respected */}
+                <div className="h-12 lg:h-24 w-full" />
 
                 {/* FULL-WIDTH CASE STUDY PREVIEW */}
                 <div
@@ -125,31 +122,31 @@ export default function PortfolioGrid() {
                             className="object-cover transition-transform duration-1000 group-hover:scale-[1.03]"
                             style={{ objectPosition: 'center 30%' }}
                         />
-                        {/* Mobile Overlay (Always visible) + Desktop Hover Overlay */}
-                        <div className="absolute inset-0 bg-black/60 lg:bg-black/20 lg:group-hover:bg-black/30 transition-colors duration-500 backdrop-blur-sm lg:backdrop-blur-none" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent lg:hidden" />
+                        {/* Deepened Overlay for absolute readability */}
+                        <div className="absolute inset-0 bg-black/60 lg:bg-black/45 lg:group-hover:bg-black/55 transition-colors duration-500 backdrop-blur-[2px] lg:backdrop-blur-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
                     </div>
 
-                    <div className="absolute bottom-0 left-0 right-0 p-8 lg:bottom-16 lg:left-16 lg:right-auto lg:p-0 text-white max-w-full lg:max-w-[600px] flex flex-col items-start">
-                        <span className="text-[12px] uppercase tracking-[0.08em] font-medium mb-4 block opacity-90 lg:text-[13px]">
+                    <div className="absolute bottom-0 left-0 right-0 p-8 lg:bottom-16 lg:left-16 lg:right-auto lg:p-0 text-white max-w-full lg:max-w-[600px] flex flex-col items-start z-10">
+                        <span className="text-[12px] uppercase tracking-[0.12em] font-bold mb-4 block opacity-90 lg:text-[13px] drop-shadow-sm">
                             Featured Case Study
                         </span>
 
-                        <h3 className="font-display italic text-white leading-[1.05] mb-6 break-words" style={{ fontSize: caseStudyPreview.titleSize }}>
+                        <h3 className="font-display italic text-white leading-[1.05] mb-6 break-words drop-shadow-md" style={{ fontSize: caseStudyPreview.titleSize }}>
                             {caseStudyPreview.title}
                         </h3>
 
-                        <p className="text-white/90 text-[16px] lg:text-[18px] leading-relaxed mb-8 lg:max-w-[480px]">
+                        <p className="text-white/95 text-[16px] lg:text-[18px] leading-relaxed mb-8 lg:max-w-[480px] drop-shadow-sm">
                             {caseStudyPreview.description}
                         </p>
 
                         <div className="flex flex-col lg:flex-row items-start lg:items-center gap-6 w-full lg:w-auto">
-                            <div className="flex gap-4 text-[12px] uppercase tracking-[0.05em] opacity-80 lg:border-l lg:border-white/40 lg:pl-4">
+                            <div className="flex gap-4 text-[11px] uppercase tracking-[0.12em] font-bold opacity-90 lg:border-l lg:border-white/30 lg:pl-4">
                                 <span>{caseStudyPreview.location}</span>
                                 <span>{caseStudyPreview.year}</span>
                             </div>
 
-                            <button className="tfm-button tfm-button-light lg:mt-0">
+                            <button className="tfm-button lg:mt-0 backdrop-blur-md bg-white/10 border-white/20 !text-white hover:bg-white hover:text-black transition-all">
                                 Read Story
                             </button>
                         </div>
@@ -171,13 +168,37 @@ function ProjectCard({ project, aspectRatio }: { project: any, aspectRatio: stri
         <div
             ref={ref}
             className={cn(
-                "group cursor-pointer flex flex-col gap-8 reveal-on-scroll",
+                "group cursor-pointer flex flex-col gap-6 reveal-on-scroll h-full",
                 isVisible && "reveal-visible"
             )}
         >
-            {/* IMAGE */}
+            {/* CONTENT CONTAINER - Using CSS Grid for alignment */}
+            <div className="flex flex-col flex-grow">
+                {/* Title Row */}
+                <div className="flex items-start justify-between border-b border-black/[0.08] pb-3 mb-3">
+                    <h3
+                        className="text-carbon font-display text-[22px] lg:text-[24px] leading-[1.2] font-normal tracking-tight group-hover:text-black transition-colors max-w-[80%]"
+                    >
+                        {project.title}
+                    </h3>
+                    <div className="flex items-center gap-1 text-[10px] font-bold tracking-[0.1em] uppercase text-carbon/40 group-hover:text-carbon transition-colors pt-1.5 shrink-0">
+                        View <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
+                    </div>
+                </div>
+
+                {/* Metadata Row */}
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.1em] font-bold text-tertiary mb-5">
+                    <span className="text-carbon/70">{project.category}</span>
+                    <span className="text-black/10">•</span>
+                    <span>{project.year}</span>
+                    <span className="text-black/10">•</span>
+                    <span>{project.location}</span>
+                </div>
+            </div>
+
+            {/* IMAGE CONTAINER */}
             <div
-                className="relative overflow-hidden rounded-md w-full aspect-[3/4] lg:aspect-auto"
+                className="relative overflow-hidden rounded-lg w-full"
                 style={{ aspectRatio: `var(--aspect-desktop, ${aspectRatio})` as any }}
             >
                 <Image
@@ -187,42 +208,11 @@ function ProjectCard({ project, aspectRatio }: { project: any, aspectRatio: stri
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     placeholder="blur"
                     blurDataURL={blurDataURL}
-                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-[1.04]"
+                    className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.2,0,0.2,1)] group-hover:scale-[1.05]"
                 />
 
-                {/* HOVER BUTTON */}
-                <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center pointer-events-none lg:pointer-events-auto">
-                    <span className="tfm-button tfm-button-light translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100">
-                        View Project
-                    </span>
-                </div>
-            </div>
-
-            {/* CONTENT */}
-            <div className="flex flex-col">
-                {/* Title Row with Bottom Border */}
-                <div className="flex items-end justify-between border-b border-black/[0.08] pb-4 mb-4">
-                    <h3
-                        className="text-carbon font-display text-[26px] lg:text-[28px] leading-tight font-normal tracking-tight group-hover:text-black transition-colors"
-                    >
-                        {project.title}
-                    </h3>
-
-                    {/* View Arrow - Aligned to baseline/bottom */}
-                    <div className="hidden lg:flex items-center gap-1 text-[11px] font-medium tracking-[0.08em] uppercase text-carbon/60 group-hover:text-carbon transition-colors pb-1">
-                        View
-                        <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
-                    </div>
-                </div>
-
-                {/* Metadata Row */}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] uppercase tracking-[0.08em] font-medium text-tertiary">
-                    <span className="text-carbon/80">{project.category}</span>
-                    <span className="text-black/10">•</span>
-                    <span>{project.year}</span>
-                    <span className="text-black/10 hidden sm:inline">•</span>
-                    <span className="hidden sm:inline">{project.location}</span>
-                </div>
+                {/* OVERLAY */}
+                <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             </div>
         </div>
     );

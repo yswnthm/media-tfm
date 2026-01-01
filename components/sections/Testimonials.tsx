@@ -5,59 +5,60 @@ import { Card, CardContent } from "../ui/Card";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { ScriptText } from "../ui/ScriptText";
 
 
 const testimonials = [
     {
-        text: "ThoughtFlow transformed our penthouse into a living gallery. The attention to light and materiality is simply unmatched in the industry.",
+        text: "Every corner feels like it was made exactly for us.",
         image: "https://randomuser.me/api/portraits/women/1.jpg",
         name: "Elena Rossi",
         role: "Art Collector, Milan",
     },
     {
-        text: "The motion-driven design approach let us visualize every shadow and transition before construction even began. Truly visionary.",
+        text: "Seeing the house in 3D before it was built was a game-changer.",
         image: "https://randomuser.me/api/portraits/men/2.jpg",
         name: "Marcus Chen",
         role: "Tech Entrepreneur",
     },
     {
-        text: "Minimalism often feels cold, but TFM created a space that feels warm, organic, and deeply personal. It's architecture with a soul.",
+        text: "A home that feels peaceful the moment we walk in.",
         image: "https://randomuser.me/api/portraits/women/3.jpg",
         name: "Sarah Jenkins",
         role: "Creative Director",
     },
     {
-        text: "From concept to final styling, the process was seamless. They understood our need for a sanctuary in the middle of the city.",
+        text: "They understood our need for a sanctuary in the city.",
         image: "https://randomuser.me/api/portraits/men/4.jpg",
         name: "David Okafor",
         role: "Architect",
     },
     {
-        text: "The detail in the craftsmanship is extraordinary. Every joinery, every texture feels intentional and curated to perfection.",
+        text: "The materials are even better than we hoped.",
         image: "https://randomuser.me/api/portraits/women/5.jpg",
         name: "Isabella Moretti",
         role: "Gallery Owner",
     },
     {
-        text: "Living in a ThoughtFlow home changes how you perceive space. The flow is intuitive, natural, and incredibly calming.",
+        text: "The flow of the house is so natural and incredibly calming.",
         image: "https://randomuser.me/api/portraits/women/6.jpg",
         name: "Priya Patel",
         role: "Wellness Coach",
     },
     {
-        text: "A perfect blend of technology and aesthetics. The smart home integration is invisible but powerful. Absolutely stunning work.",
+        text: "Smart features that make life effortless.",
         image: "https://randomuser.me/api/portraits/men/7.jpg",
         name: "James Wilson",
         role: "Software Engineer",
     },
     {
-        text: "They didn't just design a house; they curated a lifestyle. The way light moves through the space throughout the day is magical.",
+        text: "The light in this place is truly magical.",
         image: "https://randomuser.me/api/portraits/women/8.jpg",
         name: "Sofia Lopez",
         role: "Fashion Designer",
     },
     {
-        text: "Professional, visionary, and exact. TFM delivered a project that exceeded our wildest expectations on time and budget.",
+        text: "Exactly what they promised. The result is stunning.",
         image: "https://randomuser.me/api/portraits/men/9.jpg",
         name: "Arthur Pendelton",
         role: "Real Estate Developer",
@@ -89,10 +90,10 @@ export default function Testimonials() {
                     </div>
 
                     <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display italic font-medium tracking-tight mt-2 text-carbon text-center">
-                        Voices of our<br className="hidden sm:block" /> community
+                        What it's like to<br className="hidden sm:block" /> <ScriptText>live</ScriptText> here.
                     </h2>
                     <p className="text-center mt-6 text-lg text-secondary max-w-lg leading-relaxed">
-                        Architecture that speaks to the soul. Hear from those who live in our spaces.
+                        Don't just take our word for it. Hear from the people who wake up in our spaces every day.
                     </p>
                 </div>
 

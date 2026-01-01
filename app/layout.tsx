@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Manrope, Playfair_Display, Italianno } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/ui/CustomCursor";
 
@@ -17,6 +17,13 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
+const italianno = Italianno({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-italianno",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "TFM — ThoughtFlowMedia",
   description: "Crafting spatial narratives for modern living",
@@ -28,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${playfair.variable} ${italianno.variable}`}>
       <head>
         <link
           rel="preload"
