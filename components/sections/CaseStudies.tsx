@@ -62,6 +62,7 @@ function CaseStudyBlock({ study, index }: { study: typeof caseStudies[0]; index:
                         >
                             {/* Grouped Text Content for internal spacing */}
                             <div className="flex flex-col items-start w-full">
+                                <br />
                                 <span className="text-tertiary uppercase block mb-6 font-sans text-[12px] tracking-[0.05em]">
                                     CASE STUDY {study.number}
                                 </span>
@@ -77,6 +78,7 @@ function CaseStudyBlock({ study, index }: { study: typeof caseStudies[0]; index:
                                 >
                                     {study.title}
                                 </h2>
+                                <br />
 
                                 {/* Metadata */}
                                 <div className="space-y-2 mb-8 w-full max-w-full lg:max-w-[320px]"> {/* Rule: Metadata spacing 8px ~ gap-2 */}

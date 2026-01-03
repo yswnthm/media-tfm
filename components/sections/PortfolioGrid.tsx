@@ -78,9 +78,10 @@ export default function PortfolioGrid() {
                         >
                             Selected<br />Work
                         </h2>
+                        <br />
                     </div>
 
-                    <div className="lg:col-span-6 lg:col-start-5 pl-0 lg:pl-12 border-l lg:border-l-0 border-[#E5E5E5] pt-6 lg:pt-0">
+                    <div className="lg:col-span-6 lg:col-start-5 pl-6 lg:pl-12 border-l lg:border-l-0 border-[#E5E5E5] pt-6 lg:pt-0">
                         <p
                             className={cn(
                                 "text-secondary reveal-on-scroll delay-100",
@@ -90,6 +91,7 @@ export default function PortfolioGrid() {
                         >
                             Quiet luxury for families who value detail.
                         </p>
+                        <br />
                     </div>
                 </div>
 
@@ -100,8 +102,9 @@ export default function PortfolioGrid() {
                     ))}
                 </div>
 
+
                 {/* EPDIC SPACER - Ensuring the gap is respected */}
-                <div className="h-12 lg:h-24 w-full" />
+                <div className="h-50 lg:h-50 w-full" />
 
                 {/* FULL-WIDTH CASE STUDY PREVIEW */}
                 <div
