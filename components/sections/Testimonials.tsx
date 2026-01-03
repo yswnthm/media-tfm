@@ -2,11 +2,9 @@
 
 import { Marquee } from "../ui/marquee";
 import { Card, CardContent } from "../ui/Card";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { ScriptText } from "../ui/ScriptText";
-
 
 const testimonials = [
     {
@@ -65,70 +63,40 @@ const testimonials = [
     },
 ];
 
-
-const firstColumn = testimonials.slice(0, 3);
-const secondColumn = testimonials.slice(3, 6);
-const thirdColumn = testimonials.slice(6, 9);
+const firstRow = testimonials.slice(0, 5);
+const secondRow = testimonials.slice(5, 9);
 
 const blurDataURL = "data:image/gif;base64,R0lGODlhAQABAIAAAMLCwgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 export default function Testimonials() {
-    const { ref, isVisible } = useScrollReveal();
-
     return (
-        <section className="bg-background py-24 lg:py-32 relative">
-            <div className="container z-10 mx-auto">
-                <div
-                    ref={ref}
-                    className={cn(
-                        "flex flex-col items-center justify-center max-w-[640px] mx-auto will-smooth reveal-on-scroll mb-16 lg:mb-24",
-                        isVisible && "reveal-visible"
-                    )}
-                >
+        <section className="bg-background py-24 lg:py-32 overflow-hidden relative">
+            <div className="container mx-auto px-4 mb-16 lg:mb-24">
+                <div className="flex flex-col items-center justify-center max-w-[640px] mx-auto text-center">
                     <div className="flex justify-center mb-6">
                         <div className="border border-border-gray py-1.5 px-5 rounded-full text-xs font-medium tracking-wide uppercase text-secondary bg-white/40 backdrop-blur-sm">Testimonials</div>
                     </div>
 
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display italic font-medium tracking-tight mt-2 text-carbon text-center">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display italic font-medium tracking-tight mt-2 text-carbon">
                         What it's like to<br className="hidden sm:block" /> <ScriptText>live</ScriptText> here.
                     </h2>
-                    <p className="text-center mt-6 text-lg text-secondary max-w-lg leading-relaxed">
-                        Don't just take our word for it. Hear from the people who wake up in our spaces every day.
-                    </p>
                 </div>
+            </div>
 
-                <div className="flex h-[800px] w-full flex-row items-center justify-center overflow-hidden [perspective:300px] will-change-transform contain-paint">
-                    <div
-                        className="flex flex-row items-center gap-8 will-change-transform gpu-force"
-                        style={{
-                            transform:
-                                'translateX(-10px) translateY(0px) translateZ(-10px) rotateX(10deg) rotateY(-5deg) rotateZ(5deg)',
-                            transformStyle: 'preserve-3d',
-                        }}
-                    >
-                        <Marquee vertical pauseOnHover className="[--duration:25s] [--gap:2rem] h-[800px]">
-                            {firstColumn.map((item, index) => (
-                                <TestimonialCard key={index} {...item} />
-                            ))}
-                        </Marquee>
-                        <Marquee vertical reverse pauseOnHover className="[--duration:25s] [--gap:2rem] h-[800px] hidden md:flex">
-                            {secondColumn.map((item, index) => (
-                                <TestimonialCard key={index} {...item} />
-                            ))}
-                        </Marquee>
-                        <Marquee vertical pauseOnHover className="[--duration:25s] [--gap:2rem] h-[800px] hidden lg:flex">
-                            {thirdColumn.map((item, index) => (
-                                <TestimonialCard key={index} {...item} />
-                            ))}
-                        </Marquee>
-                    </div>
+            <div className="relative flex flex-col gap-8">
+                <Marquee pauseOnHover className="[--duration:40s] [--gap:2rem]">
+                    {firstRow.map((item, index) => (
+                        <TestimonialCard key={index} {...item} />
+                    ))}
+                </Marquee>
+                <Marquee reverse pauseOnHover className="[--duration:40s] [--gap:2rem]">
+                    {secondRow.map((item, index) => (
+                        <TestimonialCard key={index} {...item} />
+                    ))}
+                </Marquee>
 
-                    {/* Gradient overlays with smoother transitions */}
-                    <div className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-background to-transparent"></div>
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background to-transparent"></div>
-                    <div className="pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-gradient-to-r from-background to-transparent"></div>
-                    <div className="pointer-events-none absolute inset-y-0 right-0 w-1/6 bg-gradient-to-l from-background to-transparent"></div>
-                </div>
+                <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-background to-transparent z-10"></div>
+                <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-background to-transparent z-10"></div>
             </div>
         </section>
     );
@@ -136,27 +104,28 @@ export default function Testimonials() {
 
 function TestimonialCard({ text, image, name, role }: { text: string; image: string; name: string; role: string }) {
     return (
-        <Card className="rounded-3xl border border-black/[0.03] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] max-w-xs w-full p-0 transition-transform duration-300 hover:scale-[1.02] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
-            <CardContent className="p-8">
-                <div className="text-[15px] leading-[1.8] text-secondary/90 font-light translate-z-0">{text}</div>
-                <div className="flex items-center gap-4 mt-6 pt-6 border-t border-black/[0.03]">
-                    <div className="relative h-11 w-11 rounded-full overflow-hidden shrink-0 ring-1 ring-black/5">
+        <Card className="rounded-2xl border border-black/[0.04] bg-white hover:bg-white/80 transition-colors duration-300 w-[350px] md:w-[450px] shrink-0 p-8 mx-4">
+            <div className="flex flex-col h-full justify-between">
+                <p className="text-lg md:text-xl font-display italic text-carbon leading-relaxed mb-6">"{text}"</p>
+
+                <div className="flex items-center gap-4">
+                    <div className="relative h-10 w-10 rounded-full overflow-hidden shrink-0 ring-1 ring-black/5">
                         <Image
                             src={image}
                             alt={name}
                             fill
-                            sizes="44px"
+                            sizes="40px"
                             className="object-cover"
                             placeholder="blur"
                             blurDataURL={blurDataURL}
                         />
                     </div>
-                    <div className="flex flex-col">
-                        <div className="font-medium tracking-tight leading-none text-carbon text-[15px] mb-1.5">{name}</div>
-                        <div className="leading-none opacity-50 tracking-wide text-[11px] uppercase font-medium text-tertiary">{role}</div>
+                    <div>
+                        <div className="font-medium text-sm text-carbon">{name}</div>
+                        <div className="text-xs text-tertiary uppercase tracking-wider">{role}</div>
                     </div>
                 </div>
-            </CardContent>
+            </div>
         </Card>
     );
 }
